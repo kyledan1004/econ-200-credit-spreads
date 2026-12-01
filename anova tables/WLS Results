@@ -1,0 +1,34 @@
+COMMON MAIN-MODEL SAMPLE
+Months: 2021-11 through 2026-09 (N=58); excluded BAA10YM months=825
+Missing counts in BAA10YM months (overlap possible):
+UNRATE       1
+CPI_YOY      2
+VIXCLS     823
+VIXCLS is supplied monthly, but its CSV has no aggregation metadata; confirm the values are monthly averages.
+
+Reference full MLR (OLS)
+N=58, R-squared=0.71692
+         OLS coefficient  OLS std. error
+const             2.8831         0.41818
+GS10           -0.033884        0.035721
+UNRATE          -0.37139        0.080526
+CPI_YOY        0.0018364        0.019768
+VIXCLS          0.025904       0.0053626
+Breusch-Pagan LM=2.3571, p-value=0.67039; F=0.56129, p-value=0.69174
+Durbin-Watson=0.71434 (first-order serial-correlation diagnostic).
+Plot saved: C:\Python\ECON 200 Project\plots\full_mlr_residuals_fitted.png
+Plot saved: C:\Python\ECON 200 Project\plots\full_mlr_qq.png
+Plot saved: C:\Python\ECON 200 Project\plots\full_mlr_residuals_time.png
+
+OPTIONAL FEASIBLE WLS: log squared OLS residuals are regressed on monthly VIX with an intercept.
+Fitted-variance model VIX slope=-0.12003, p-value=0.03516; this is descriptive, not an automatic WLS decision rule.
+Weight range: 86.454 to 876.71; least-weighted month=2024-06, most-weighted month=2025-04.
+Lower weights go to months where the fitted variance model predicts larger residual variance. WLS targets nonconstant variance, not serial correlation. Do not compare OLS and WLS R-squared directly.
+
+OLS and WLS comparison (same predictors and months):
+         OLS coefficient  OLS std. error  WLS coefficient  WLS std. error
+const             2.8831         0.41818           2.7133         0.43255
+GS10           -0.033884        0.035721        3.354e-05        0.030054
+UNRATE          -0.37139        0.080526         -0.36029        0.083275
+CPI_YOY        0.0018364        0.019768         0.019749        0.015712
+VIXCLS          0.025904       0.0053626          0.02166       0.0034963
