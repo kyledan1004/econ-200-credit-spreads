@@ -1,0 +1,20 @@
+SLR: OLS with an intercept
+BAA10YM = 2.4225 + (-0.16346 * GS10)
+The slope is an association, not a causal effect.
+GS10 also enters the definition of BAA10YM as the subtracted Treasury yield.
+
+Coefficient statistics:
+       Coefficient  Std. error       t    p-value  95% CI lower  95% CI upper
+const       2.4225     0.13362   18.13 4.2185e-25        2.1549        2.6902
+GS10      -0.16346    0.033874 -4.8256 1.1146e-05      -0.23132     -0.095604
+
+N=58, R-squared=0.29370, adjusted R-squared=0.28109, F(1, 56)=23.287, p-value=1.1146e-05
+
+ANOVA:
+            df  Sum of squares  Mean square      F     Pr(>F)
+Source                                                       
+Regression   1          0.9983       0.9983 23.287 1.1146e-05
+Residual    56          2.4007      0.04287    NaN        NaN
+Total       57           3.399          NaN    NaN        NaN
+
+A one-percentage-point increase in GS10 is associated with -0.16346 percentage points (-16.346 basis points) in the Baa spread.
