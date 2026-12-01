@@ -1,0 +1,68 @@
+COMMON MAIN-MODEL SAMPLE
+Months: 2021-11 through 2026-09 (N=58); excluded BAA10YM months=825
+Missing counts in BAA10YM months (overlap possible):
+UNRATE       1
+CPI_YOY      2
+VIXCLS     823
+VIXCLS is supplied monthly, but its CSV has no aggregation metadata; confirm the values are monthly averages.
+
+FULL MLR
+Slope coefficients are conditional associations, not causal effects.
+         Coefficient  Std. error        t    p-value  95% CI lower  95% CI upper
+const         2.8831     0.41818   6.8943 6.6734e-09        2.0443        3.7218
+GS10       -0.033884    0.035721 -0.94857    0.34715      -0.10553      0.037764
+UNRATE      -0.37139    0.080526   -4.612 2.5588e-05       -0.5329      -0.20987
+CPI_YOY    0.0018364    0.019768 0.092902    0.92633     -0.037812      0.041485
+VIXCLS      0.025904   0.0053626   4.8305 1.2023e-05      0.015148       0.03666
+N=58, R-squared=0.71692, adjusted R-squared=0.69555, F(4, 53)=33.556, p-value=5.981e-14
+ANOVA:
+            df  Sum of squares  Mean square      F    Pr(>F)
+Source                                                      
+Regression   4          2.4368       0.6092 33.556 5.981e-14
+Residual    53         0.96221     0.018155    NaN       NaN
+Total       57           3.399          NaN    NaN       NaN
+
+GS10 slope comparison: SLR=-0.16346, full MLR=-0.033884
+Classical OLS nested F-test (added controls jointly zero): F(3, 53)=26.412, p-value=1.3859e-10
+
+Forward-selection round 1; current: ['GS10']
+Candidate  R-squared  Adjusted R-squared  Change in adjusted R-squared
+   UNRATE   0.518481            0.500971                      0.219882
+  CPI_YOY   0.536871             0.52003                      0.238941
+   VIXCLS   0.525685            0.508437                      0.227347
+
+Forward-selection round 2; current: ['GS10', 'CPI_YOY']
+Candidate  R-squared  Adjusted R-squared  Change in adjusted R-squared
+   UNRATE   0.592285            0.569634                     0.0496044
+   VIXCLS   0.603304            0.581266                     0.0612356
+
+Forward-selection round 3; current: ['GS10', 'CPI_YOY', 'VIXCLS']
+Candidate  R-squared  Adjusted R-squared  Change in adjusted R-squared
+   UNRATE   0.716915             0.69555                      0.114285
+
+Selected predictors, in order: ['GS10', 'CPI_YOY', 'VIXCLS', 'UNRATE']
+Selection is exploratory; selected-model p-values ignore selection.
+
+FORWARD-SELECTED MLR
+Slope coefficients are conditional associations, not causal effects.
+         Coefficient  Std. error        t    p-value  95% CI lower  95% CI upper
+const         2.8831     0.41818   6.8943 6.6734e-09        2.0443        3.7218
+GS10       -0.033884    0.035721 -0.94857    0.34715      -0.10553      0.037764
+CPI_YOY    0.0018364    0.019768 0.092902    0.92633     -0.037812      0.041485
+VIXCLS      0.025904   0.0053626   4.8305 1.2023e-05      0.015148       0.03666
+UNRATE      -0.37139    0.080526   -4.612 2.5588e-05       -0.5329      -0.20987
+N=58, R-squared=0.71692, adjusted R-squared=0.69555, F(4, 53)=33.556, p-value=5.981e-14
+ANOVA:
+            df  Sum of squares  Mean square      F    Pr(>F)
+Source                                                      
+Regression   4          2.4368       0.6092 33.556 5.981e-14
+Residual    53         0.96221     0.018155    NaN       NaN
+Total       57           3.399          NaN    NaN       NaN
+
+Model comparison (same months):
+               N  R-squared  Adjusted R-squared
+SLR           58     0.2937             0.28109
+Full MLR      58    0.71692             0.69555
+Selected MLR  58    0.71692             0.69555
+Breusch-Pagan LM=2.3571, p-value=0.67039; F=0.56129, p-value=0.69174
+Durbin-Watson=0.71434 (first-order serial-correlation diagnostic).
